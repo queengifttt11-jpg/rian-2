@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>maaf yayu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(
+180deg,
+#d9f3ff 0%,
+#8fd3ff 35%,
+#4fa8e8 70%,
+#1d6fb8 100%
+);
+overflow:hidden;
+height:100vh;
+position:relative;
+}
+
+/* HALAMAN */
+
+.page{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100dvh;
+padding:25px;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+z-index:10;
+
+opacity:0;
+transform:translateY(30px);
+transition:.5s;
+}
+
+.page.active{
+display:flex;
+opacity:1;
+transform:translateY(0);
+}
+
+/* JUDUL */
+
+.title{
+font-family:'Dancing Script',cursive;
+font-size:3rem;
+color:white;
+margin-bottom:15px;
+
+text-shadow:
+0 0 10px rgba(255,255,255,.4),
+0 0 20px rgba(255,255,255,.2);
+}
+
+/* TEKS */
+
+.text{
+max-width:350px;
+line-height:1.8;
+font-size:1rem;
+color:white;
+}
+
+/* GAMBAR */
+
+.img-box img{
+width:180px;
+height:180px;
+object-fit:cover;
+border-radius:20px;
+padding:8px;
+background:white;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+margin-bottom:20px;
+}
+
+/* BUTTON */
+
+.btn-group{
+display:flex;
+gap:15px;
+margin-top:25px;
+}
+
+button{
+border:none;
+padding:14px 35px;
+border-radius:15px;
+background:#0e7cc7;
+color:white;
+font-size:17px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 8px 20px rgba(14,124,199,.35);
+}
+
+button:hover{
+background:#0964a3;
+}
+
+button:active{
+transform:scale(.95);
+}
+
+/* SURAT */
+
+.letter{
+width:95%;
+max-width:380px;
+
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(12px);
+
+border:1px solid rgba(255,255,255,.2);
+
+padding:25px;
+border-radius:20px;
+
+text-align:left;
+line-height:1.9;
+color:white;
+
+box-shadow:0 15px 30px rgba(0,0,0,.15);
+}
+
+/* EMOJI LAUT */
+
+.ocean{
+position:fixed;
+bottom:-100px;
+opacity:.35;
+pointer-events:none;
+animation:floatOcean linear infinite;
+z-index:1;
+}
+
+@keyframes floatOcean{
+
+from{
+transform:translateY(0);
+}
+
+to{
+transform:translateY(-120vh);
+}
+
+}
+
+/* GELOMBANG */
+
+.wave{
+position:fixed;
+bottom:0;
+left:0;
+width:200%;
+height:120px;
+background:rgba(255,255,255,.15);
+border-radius:45%;
+animation:waveMove 12s linear infinite;
+z-index:2;
+}
+
+.wave2{
+height:90px;
+opacity:.5;
+animation-duration:18s;
+}
+
+@keyframes waveMove{
+
+from{
+transform:translateX(0);
+}
+
+to{
+transform:translateX(-50%);
+}
+
+}
+
+/* MOBILE */
+
+@media(max-width:480px){
+
+.title{
+font-size:2.6rem;
+}
+
+.text{
+font-size:.95rem;
+}
+
+.img-box img{
+width:150px;
+height:150px;
+}
+
+button{
+font-size:16px;
+padding:12px 30px;
+}
+
+}
+
+/* =========================
+   PAGE 4 - SCROLLABLE LETTER
+========================= */
+
+#page4 {
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+#page4 .letter {
+  width: min(90%, 600px);
+  max-height: 75vh;
+  margin: auto;
+  padding: 25px;
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  border-radius: 25px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Bagian teks yang bisa di-scroll */
+#page4 .letter-content {
+  overflow-y: auto;
+  max-height: 60vh;
+
+  padding-right: 12px;
+
+  line-height: 1.8;
+  font-size: 15px;
+
+  text-align: left;
+
+  scrollbar-width: thin;
+}
+
+/* Jarak antar paragraf */
+#page4 .letter-content p {
+  margin: 0 0 20px 0;
+}
+
+/* Scrollbar Chrome / Edge */
+#page4 .letter-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+#page4 .letter-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#page4 .letter-content::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.5);
+  border-radius: 10px;
+}
+
+/* Tombol tetap di bawah */
+#page4 .continue-button {
+  text-align: center;
+  padding-top: 15px;
+  flex-shrink: 0;
+}
+
+#page4 .continue-button button {
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+
+  #page4 {
+    padding: 15px;
+  }
+
+  #page4 .letter {
+    width: 92%;
+    max-height: 78vh;
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  #page4 .letter-content {
+    max-height: 62vh;
+    font-size: 14px;
+    line-height: 1.7;
+    padding-right: 10px;
+  }
+
+  #page4 .letter-content p {
+    margin-bottom: 18px;
+  }
+
+  #page4 .continue-button {
+    padding-top: 12px;
+  }
+}
+
+/* =========================
+   PAGE 5 - SCROLLABLE
+========================= */
+
+#page5 {
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+#page5 .letter {
+  width: min(90%, 600px);
+  max-height: 75vh;
+  margin: auto;
+  padding: 25px;
+  box-sizing: border-box;
+
+  overflow: hidden;
+  border-radius: 25px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Isi Page 5 bisa di-scroll */
+#page5 .letter-content {
+  overflow-y: auto;
+  max-height: 60vh;
+
+  padding-right: 12px;
+
+  line-height: 1.8;
+  font-size: 15px;
+
+  text-align: left;
+
+  scrollbar-width: thin;
+}
+
+/* Jarak antar paragraf */
+#page5 .letter-content p {
+  margin: 0 0 20px 0;
+}
+
+/* Scrollbar */
+#page5 .letter-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+#page5 .letter-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#page5 .letter-content::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.5);
+  border-radius: 10px;
+}
+
+/* Tombol tetap di bawah */
+#page5 .continue-button {
+  text-align: center;
+  padding-top: 15px;
+  flex-shrink: 0;
+}
+
+#page5 .continue-button button {
+  cursor: pointer;
+}
+
+
+/* =========================
+   MOBILE PAGE 5
+========================= */
+
+@media (max-width: 600px) {
+
+  #page5 {
+    padding: 15px;
+  }
+
+  #page5 .letter {
+    width: 92%;
+    max-height: 78vh;
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  #page5 .letter-content {
+    max-height: 62vh;
+    font-size: 14px;
+    line-height: 1.7;
+    padding-right: 10px;
+  }
+
+  #page5 .letter-content p {
+    margin-bottom: 18px;
+  }
+
+  #page5 .continue-button {
+    padding-top: 12px;
+  }
+
+}
+
+/* =========================
+   PAGE 5 - SCROLLABLE
+========================= */
+
+#page5 {
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+#page5 .letter {
+  width: min(90%, 600px);
+  max-height: 75vh;
+  margin: auto;
+  padding: 25px;
+  box-sizing: border-box;
+
+  overflow: hidden;
+  border-radius: 25px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* BAGIAN TEKS YANG BISA DI-SCROLL */
+#page5 .letter-content {
+  overflow-y: auto;
+  max-height: 60vh;
+
+  padding-right: 12px;
+
+  text-align: left;
+  scrollbar-width: thin;
+}
+
+/* Supaya teks tetap mengikuti style .text */
+#page5 .letter-content .text {
+  max-width: none;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+/* Scrollbar Chrome / Edge */
+#page5 .letter-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+#page5 .letter-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#page5 .letter-content::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,.5);
+  border-radius: 10px;
+}
+
+/* GAMBAR */
+#page5 .img-box {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+#page5 .img-box img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+
+/* TOMBOL TETAP DI BAWAH */
+#page5 .continue-button {
+  text-align: center;
+  padding-top: 15px;
+  flex-shrink: 0;
+}
+
+#page5 .continue-button button {
+  cursor: pointer;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+  #page5 {
+    padding: 15px;
+  }
+
+  #page5 .letter {
+    width: 92%;
+    max-height: 78vh;
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  #page5 .letter-content {
+    max-height: 62vh;
+    padding-right: 10px;
+  }
+
+  #page5 .letter-content .text {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  #page5 .img-box img {
+    width: 130px;
+    height: 130px;
+  }
+
+  #page5 .continue-button {
+    padding-top: 12px;
+  }
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- MUSIK -->
+
+<audio id="bgm" autoplay loop muted>
+<source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+<div class="img-box">
+<img src="icon1.gif">
+</div>
+
+<button onclick="showPage('page2')">
+tap >
+</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="page2">
+
+<h1 class="title">
+Maaf, yayuu
+</h1>
+
+<p class="text">
+Sometimes we hurt the people we love the most.
+This page is a small way to say, I'm sorry.
+</p>
+
+<div class="btn-group">
+
+<button onclick="showPage('page3')">
+Yes
+</button>
+
+<button id="noBtn">
+No
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page" id="page3">
+
+<p class="text">
+i know my apology won't undo what I did. I don't expect everything to go back to normal just because I said sorry. I just didn't want to stay silent and pretend I never hurt you. whether you forgive me or not, I'll carry that guilt.
+</p>
+
+<button onclick="showPage('page4')">
+forgive me!!
+</button>
+
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+
+  <div class="letter">
+
+    <div class="letter-content">
+<p class="text">
+  Selamat malam Yayu, maaf untuk semuanya b mau chat mau ketemu dari lama tapi b takut di lapor dan di rekam lagi, mungkin sekarang ayu su lebih bahagia dan lebih tenang, bta cuma mau ayu tau semua yg bta buat waktu itu karna bta sakit hati ayu tau bta di tempat kerja smentara ada masalah dan orang yg selama ini bta crita b pu masalah b minta saran dan doa, satu2 nya tempat bt crita tentang smua b pu kehidupan ternyata selingkuh bachat dan post2 yang aneh2 untuk laki2 lain di second account di saat bt berusaha susah payah untuk selalu ada untuk ayu, jujur bta sn bisa berpikir jernih le pada saat itu, b emosi dan sakit hati bercampur akhirnya kluar kata2 tidak pantas yg buat ayu sakit hati bt minta maaf
+</p>
+
+<p class="text" style="margin-top:15px;">
+  Dan untuk masalah yg skrg ini bta juga minta maaf bta ancam terkait vdio meskipun itu b cuma omong saja sn mungkin b sampe buat, karna ternyata ayu crita ke ayu punya kawan2 atau siapa kalau selama ini bta yg rekam diam2 dan buat vdio dan bahasa nya sampe ke bt org sampe blg bta penjahat padahal tidak seperti itu adanya makanya bta sangat emosi waktu itu, yah ayu tau sndiri itu vdio sperti apa, bta selama ini snd pernah mau buat susah ayu dengan ayu punya vn ancam bta ayu punya kekerasan fisik bta tampung semua snd pernah ad niatan mau lapor atau kepikiran buat susah ayu karna memang bt sbagai laki2 bta su gagal untuk b pu pasangan, bt pung mental dan pikiran juga hancur ayu mknya bt buat sperti itu
+</p>
+
+<p class="text" style="margin-top:15px;">
+  dlu ka george su suruh sampai tekan bt untuk kasi putus ayu, tapi ayu snd menyerah ayu masih fto tespek ayu pi mabuk bt cari ayu smua karna b sn mau ayu susah dan bta akan selalu kembali untuk ayu, bahkan saat buat surat pernyataan ju ayu masih aniaya bta bta anggap itu hal yang biasa, bta su cape ayu bta selama ini cuma dengar sa bt di panggil di periksa di marah di tindak di cap sebagai penjahat di kantor, bta baca itu surat pemanggilan b pung dada sangat sesak ternyata selama ini bta penjahat, bta terima semua, bahkan b pu keluarga lebih berpihak ke ayu b pu mama sndiri sampe benci bt yu, bta sadar bta salah tapi apakah ayu snd pernah jahat dengan bt ko ayu tolong yu bta cape sekali
+</p>
+
+<p class="text" style="margin-top:15px;">
+  terlalu banyak alasan untuk bt juga buat laporan sama seperti ayu, tapi bta snd ad niat sdkit pun untuk lapor/visum sampai hari ini, bt snd ad niat sdkit pun mau buat susah hidup org yg bta syg, bta tau ayu selama ini usaha sndiri tanpa bantuan siapa pun termasuk ayu punya keluarga sekalipun, ayu perempuan hebat bisa kuat berdiri sndiri selama ini, bta cuma mau ayu rasa ayu jangan sendiri makanya b selalu sempatkan waktu untuk ketemu setiap hari itu semua tulus
+</p>
+
+<p class="text" style="margin-top:15px;">
+  Ayu pernah blg jangan pernah dengar orang pu omongan, tapi di saat2 terakhir ayu malah dengar org2 yg sn pernah ada buat ayu di banding bt yg stiap saat slalu ad dan usaha untuk ayu,
+  bta su cukup buat ayu menderita b rasa, b minta maaf waktu itu b sn bisa kontrol b pu diri dan b pu emosi, skrg b su lebih tenang dan fokus ke b punya hidup, b harap ayu rasa seperti apa srkg ayu bisa sampaikan biar b tau bta harus perbaiki dengan cara apa ayu,
+</p>
+
+<p class="text" style="margin-top:15px;">
+  maaf karna ternyata bt bukan laki2 dan pasangan yg baik, bahkan bt bukan manusia yang baik, bt sangat minta maaf karna ternyata selama pacaran snd prnah buat ayu senang maaf karna di saat2 terakhir pacaran bt malah jdi driver dan ktg pu waktu berkurang b sangat menyesali itu
+</p>
+
+<p class="text" style="margin-top:15px;">
+  padahal di saat itu ktg sudah mulai memperbaiki diri dan bta mau ktg lebih srius dan lebih bahagia lagi tapi bta malah ambil kerjaan yang buat smua jadi kacau, maaf juga karna yang bisa bta kasi cuma bt pu waktu stiap hari dan hal2 kecil selama ini
+</p>
+
+<p class="text" style="margin-top:15px;">
+  Yah mau bagaimana lagi ayu bta juga snd sangka2 org yg selama ini bta syg dan bela depan b pu kluarga dan b pu kawan2 buat bta sampai bgini yah itu smua karna bta punya sifat yang belum dewasa dan kebodohan
+</p>
+
+<p class="text" style="margin-top:15px;">
+  Rian sangat sangat sangat minta maaf untuk semuanya smuanya bta punya salah b mohon apa yg harus b lakukan untuk bisa perbaiki smuanya b mohon,
+  Tolong jangan buat b susah di b pu kluarga dan di b pu pekerjaan yu b minta tolong cuma ayu yang tau ktg dua pung krmna2, ayu pung keluarga snd tau apa2 ayu cuma ktg yg tau ktg pu susah senang selama ini b minta tolong
+</p>
+
+<p class="text" style="margin-top:15px;">
+  apa yang bisa bta lakukan untuk perbaiki ayu punya kehidupan apa pun itu akan bta lakukan bta snd akan lari dari kesalahan yg bta buat kalau memang ayu mau bt sidang bt sidang atau mungkin apa yang bisa bta lakukan untuk ayu bta sebagai laki2 bta snd akan lari seperti pengecut bta akan lakukan apa pun itu ayu
+</p>
+
+<p class="text" style="margin-top:15px;">
+  bt sangat sangat minta maaf, yah pada intinya waktu itu karna b masih sangat sayang ayu makanya bt seperti itu dan posisi b ada dalam masalah di pekerjaan ayu tau sndiri jadi b stres b takut sn ad tempat crita tempat minta tolong dan tempat yg buat b tenang,
+</p>
+
+<p class="text" style="margin-top:15px;">
+  skrg b sadar b harus lebih sayang b punya diri sndiri sperti ayu syg ayu pu diri sndiri makanya ayu pilih lepas dari bta, b mohon cuma ayu yang bisa perbaiki ini semua, bta senang bisa minta maaf langsung dan mengakui semua b pu kesalahan ini buat b lebih tenang,
+</p>
+
+<p class="text" style="margin-top:15px;">
+  tolong lebih bahagia lagi kedepannya ayu snd boleh sendiri jangan trauma jangan takut karna ayu btuh orang untuk temani ayu, masih banyak laki2 yg lebih baik di luar sana yang bisa jadi safety place nya ayu tapi ayu juga harus jadi lebih baik ya, pacaran bawa pi rumah ketemu keluarga jalin hubungan yang serius, jangan sex ingat ktg dua hancur karna itu, ayu sangat berharga bta akan sangat sakit kalau ternyata ayu masih terjebak di hal yg sama maaf sudah gagal jadi safety place nya ayu🙏😁
+</p>
+    </div>
+
+    <div class="continue-button">
+      <button onclick="showPage('page6')">
+        Next
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+
+  <p class="text">
+   Maaf kalau kepanjangan , b harap yang baca ini masih ayu yang menjengkelkan yang tlp 24 jam tukang makan babi
+  </p>
+
+  <button onclick="showPage('page7')">
+   Next
+  </button>
+
+</div>
+
+<!-- PAGE 7 -->
+
+<div class="page" id="page7">
+
+  <p class="text">
+i'm sorry
+i caused
+you so
+much pain.
+  </p>
+
+  <br>
+
+  <button onclick="showPage('page1')">
+    replay
+  </button>
+
+</div>
+
+
+
+<!-- GELOMBANG -->
+
+<div class="wave"></div>
+<div class="wave wave2"></div>
+
+<script>
+
+/* GANTI HALAMAN */
+
+function showPage(id){
+
+document.querySelectorAll('.page').forEach(page=>{
+page.classList.remove('active');
+});
+
+document.getElementById(id).classList.add('active');
+
+}
+
+/* TOMBOL NO KABUR */
+
+const noBtn =
+document.getElementById("noBtn");
+
+function moveButton(){
+
+const x =
+(Math.random()*220)-110;
+
+const y =
+(Math.random()*140)-70;
+
+noBtn.style.transform =
+`translate(${x}px,${y}px)`;
+
+}
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("touchstart",moveButton);
+
+/* AUTOPLAY MOBILE */
+
+document.body.addEventListener('click',()=>{
+
+const music =
+document.getElementById('bgm');
+
+music.muted=false;
+music.play();
+
+},{once:true});
+
+/* EMOJI LAUT */
+
+const icons = [
+
+"🌊",
+"🐳",
+"🐬",
+"🐠",
+"🐟",
+"🐙",
+"🪼",
+"🐚",
+"⭐",
+"🫧"
+
+];
+
+for(let i=0;i<40;i++){
+
+const span =
+document.createElement("span");
+
+span.className="ocean";
+
+span.innerHTML =
+icons[Math.floor(Math.random()*icons.length)];
+
+span.style.left =
+Math.random()*100+"vw";
+
+span.style.fontSize =
+(20+Math.random()*20)+"px";
+
+span.style.animationDuration =
+(8+Math.random()*10)+"s";
+
+span.style.animationDelay =
+Math.random()*5+"s";
+
+document.body.appendChild(span);
+
+}
+
+</script>
+
+</body>
+</html>
